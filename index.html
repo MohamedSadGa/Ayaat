@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://api.alquran.cloud https://cdn.islamic.network; media-src 'self' https://cdn.islamic.network; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Permissions-Policy" content="camera=(), geolocation=(), payment=(), usb=(), microphone=(self)">
+  <meta name="theme-color" content="#0b3940">
+  <meta name="application-name" content="Ayaat">
+  <meta name="author" content="Ayaat Open Source">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="ayaat-site-url" content="__AYAAT_SITE_URL__">
+  <meta name="description" content="آيات — رحلة هادئة وتفاعلية مع القرآن الكريم. اقرأ واستمع وتأمل، واحفظ موضع قراءتك ومفضلاتك.">
+  <meta name="keywords" content="آيات, القرآن الكريم, قراءة القرآن, استماع القرآن, سورة الفاتحة, تدبر">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="__AYAAT_SITE_URL__">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_AR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:site_name" content="آيات | Ayaat">
+  <meta property="og:title" content="آيات — رحلة هادئة مع القرآن الكريم">
+  <meta property="og:description" content="استمع، اقرأ، وتأمل المعاني بتصميم مريح وحركة ناعمة.">
+  <meta property="og:url" content="__AYAAT_SITE_URL__">
+  <meta property="og:image" content="__AYAAT_SITE_URL__Assets/images/ayaat-reference.jpg">
+  <meta property="og:image:alt" content="تصميم واجهة آيات للقرآن الكريم">
+  <meta property="og:image:secure_url" content="__AYAAT_SITE_URL__Assets/images/ayaat-reference.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="آيات — Ayaat">
+  <meta name="twitter:description" content="رحلة هادئة وتفاعلية مع القرآن الكريم.">
+  <meta name="twitter:image" content="__AYAAT_SITE_URL__Assets/images/ayaat-reference.jpg">
+  <meta name="twitter:image:alt" content="تصميم واجهة آيات للقرآن الكريم">
+  <link rel="icon" href="Assets/Icons/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="Assets/Fonts/AmiriQuran-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <title>آيات — رحلة هادئة مع القرآن الكريم | Ayaat</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("ayaat-theme");
+        var theme = saved === "dark" || saved === "light" ? saved : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.dataset.theme = theme;
+      } catch (_) {
+        document.documentElement.dataset.theme = "light";
+      }
+    }());
+  </script>
+  <script type="application/ld+json" id="site-schema">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "__AYAAT_SITE_URL__#website",
+        "name": "آيات | Ayaat",
+        "description": "منصة مجانية لقراءة القرآن الكريم والاستماع إليه والتأمل في معانيه.",
+        "inLanguage": ["ar", "en"],
+        "url": "__AYAAT_SITE_URL__"
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "__AYAAT_SITE_URL__#application",
+        "name": "آيات | Ayaat",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Any",
+        "isAccessibleForFree": true,
+        "inLanguage": ["ar", "en"],
+        "url": "__AYAAT_SITE_URL__",
+        "description": "اقرأ القرآن الكريم واستمع إليه وابحث عن السور والآيات، مع حفظ تقدم القراءة ومشاركة الآيات."
+      }
+    ]
+  }
+  </script>
+  <script>
+    (function () {
+      var configured = "__AYAAT_SITE_URL__";
+      var base = configured.indexOf("__") === -1
+        ? configured
+        : new URL(".", window.location.href.split("#")[0].split("?")[0]).href;
+      if (!base.endsWith("/")) base += "/";
+      var canonical = document.querySelector('link[rel="canonical"]');
+      var ogUrl = document.querySelector('meta[property="og:url"]');
+      var ogImage = document.querySelector('meta[property="og:image"]');
+      var ogSecureImage = document.querySelector('meta[property="og:image:secure_url"]');
+      var twitterImage = document.querySelector('meta[name="twitter:image"]');
+      if (canonical) canonical.href = base;
+      if (ogUrl) ogUrl.content = base;
+      if (ogImage) ogImage.content = base + "Assets/images/ayaat-reference.jpg";
+      if (ogSecureImage) ogSecureImage.content = base + "Assets/images/ayaat-reference.jpg";
+      if (twitterImage) twitterImage.content = base + "Assets/images/ayaat-reference.jpg";
+      var schema = document.getElementById("site-schema");
+      if (schema) {
+        var data = JSON.parse(schema.textContent);
+        data["@graph"].forEach(function (item) {
+          item["@id"] = base + "#" + item["@id"].split("#").pop();
+          item.url = base;
+        });
+        schema.textContent = JSON.stringify(data);
+      }
+      var repository = document.querySelector("[data-repository-link]");
+      if (repository) {
+        var repositoryUrl = "__AYAAT_REPOSITORY_URL__";
+        if (repositoryUrl.indexOf("__") === -1) repository.href = repositoryUrl;
+        else repository.hidden = true;
+      }
+    }());
+  </script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">تجاوز إلى المحتوى</a>
+  <div class="app-shell">
+   <header class="site-header">
+    <a class="brand" href="#home" aria-label="آيات — الرئيسية">
+      <span class="brand-mark" aria-hidden="true">۞</span>
+      <span class="brand-copy"><strong>آيات</strong><small>Ayaat</small></span>
+    </a>
+    <form class="search-wrap" id="search-form" role="search">
+      <label class="sr-only" for="search-input" data-i18n="searchLabel">ابحث في القرآن</label>
+      <span class="search-icon" aria-hidden="true">⌕</span>
+      <input id="search-input" type="search" autocomplete="off" placeholder="ابحث عن سورة أو آية..." data-i18n-placeholder="searchPlaceholder">
+      <button class="icon-button mic-button" id="voice-search" type="button" aria-label="بحث صوتي" title="بحث صوتي">🎙</button>
+      <div class="search-results" id="search-results" role="listbox" hidden></div>
+    </form>
+    <nav class="header-actions" aria-label="إعدادات الموقع">
+      <button class="text-button" id="language-toggle" type="button" aria-label="Switch to English">EN</button>
+      <button class="icon-button sound-button" id="sound-toggle" type="button" aria-label="إيقاف أصوات الواجهة" title="إيقاف أصوات الواجهة" aria-pressed="true">
+        <svg class="sound-on-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="M17 9a5 5 0 0 1 0 6m2.5-9a9 9 0 0 1 0 12"/></svg>
+        <svg class="sound-off-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="m17 9 5 6m0-6-5 6"/></svg>
+      </button>
+      <button class="icon-button theme-button" id="theme-toggle" type="button" aria-label="تفعيل الوضع الليلي" title="الوضع الليلي">
+        <span class="theme-icon theme-light">
+          <img src="Assets/Icons/light.png" alt="" width="28" height="28"><span class="theme-glyph" aria-hidden="true" hidden>☼</span>
+        </span>
+        <span class="theme-icon theme-dark">
+          <img src="Assets/Icons/dark.png" alt="" width="28" height="28"><span class="theme-glyph" aria-hidden="true" hidden>☾</span>
+        </span>
+      </button>
+      <button class="continue-button" id="continue-reading" type="button" hidden><span aria-hidden="true">↗</span><span data-i18n="continue">متابعة القراءة</span></button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero section-shell" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-star">✦</span><span data-i18n="eyebrow">مساحة للسكينة والتدبر</span></p>
+        <h1 data-i18n="heroTitle">آيات — رحلة هادئة وتفاعلية مع القرآن الكريم</h1>
+        <p class="hero-description" data-i18n="heroDescription">استمع، اقرأ، وتأمل المعاني بتصميم مريح وحركة ناعمة.</p>
+        <div class="hero-actions">
+          <button class="button button-primary" id="start-reading" type="button"><span data-i18n="startReading">ابدأ بسورة الفاتحة</span><span aria-hidden="true">←</span></button>
+          <button class="button button-quiet" id="hero-continue" type="button" hidden data-i18n="lastAyah">متابعة آخر آية</button>
+        </div>
+        <div class="hero-note"><span class="note-icon" aria-hidden="true">✧</span><span data-i18n="heroNote">اقرأ على مهل، فلكل آية مساحة للتأمل.</span></div>
+      </div>
+      <section class="reflection-card" aria-labelledby="reflection-title">
+        <div class="reflection-ornament" aria-hidden="true"></div>
+        <div class="reflection-inner">
+          <div class="reflection-heading">
+            <div><p class="card-kicker" data-i18n="dailyAyah">آية وتأمل</p><h2 id="reflection-title" data-i18n="dailyPrompt">لحظة مع القرآن</h2></div>
+            <span class="card-seal" aria-hidden="true">۞</span>
+          </div>
+          <p class="reflection-verse quran-text" id="reflection-verse" lang="ar" dir="rtl"></p>
+          <p class="reflection-reference" id="reflection-reference"></p>
+          <div class="reflection-controls">
+            <button class="round-play" id="reflection-play" type="button" aria-label="استمع إلى الآية" title="استمع إلى الآية">▶</button>
+            <button class="button button-soft" id="reflection-tafsir" type="button" data-i18n="explanation">تأمل</button>
+            <button class="button button-outline" id="another-ayah" type="button" data-i18n="anotherAyah">آية أخرى</button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="reader-panel section-shell" id="reader" aria-labelledby="reader-title" hidden>
+      <div class="reader-heading">
+        <div><p class="eyebrow"><span class="eyebrow-star">✦</span><span data-i18n="readingNow">مساحة القراءة</span></p><h2 id="reader-title"></h2></div>
+        <button class="icon-button close-reader" id="close-reader" type="button" aria-label="إغلاق السورة" title="إغلاق">×</button>
+      </div>
+      <p class="surah-description" id="surah-description"></p>
+      <div class="audio-bar">
+        <button class="button button-primary audio-play" id="play-surah" type="button"><span aria-hidden="true">▶</span><span data-i18n="playSurah">استمع للسورة</span></button>
+        <label for="playback-speed"><span data-i18n="speed">السرعة</span>
+          <select id="playback-speed" aria-label="سرعة التلاوة">
+            <option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option>
+          </select>
+        </label>
+        <span class="audio-status" id="audio-status" aria-live="polite"></span>
+      </div>
+      <div class="verses" id="verses" aria-live="polite"></div>
+    </section>
+
+    <section class="surahs-section section-shell" id="surahs" aria-labelledby="surahs-title">
+      <div class="section-heading">
+        <div><p class="eyebrow"><span class="eyebrow-star">✦</span><span data-i18n="journey">رحلتك مع القرآن</span></p><h2 id="surahs-title" data-i18n="surahsTitle">اختر سورة لتبدأ</h2></div>
+        <span class="surah-count" id="surah-count"></span>
+      </div>
+      <div class="surah-grid" id="surah-grid" aria-live="polite">
+        <div class="loading-state" data-i18n="loading">جارٍ تحميل السور...</div>
+      </div>
+    </section>
+
+    <section class="closing-note section-shell">
+      <span class="closing-mark" aria-hidden="true">۞</span>
+      <p data-i18n="closing">اللهم اجعل القرآن ربيع قلوبنا ونور صدورنا.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="footer-brand" href="#home">آيات <span>Ayaat</span></a>
+      <nav class="footer-links" aria-label="روابط سريعة">
+        <a href="#home" data-i18n="home">الرئيسية</a><a href="#surahs" data-i18n="surahsTitle">السور</a>
+        <a data-repository-link href="#" target="_blank" rel="noopener noreferrer">GitHub · Open source</a>
+      </nav>
+      <p class="disclaimer" data-i18n="disclaimer">النصوص القرآنية من مصدر موثوق. الشروح الموجزة للتعريف والتدبر، ولا تغني عن كتب التفسير المعتمدة.</p>
+      <p class="copyright">© <span id="current-year"></span> Ayaat</p>
+    </div>
+   </footer>
+  </div>
+
+  <aside class="explanation-panel" id="explanation-panel" aria-labelledby="dialog-title" aria-live="polite" hidden>
+    <div class="explanation-heading">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-star">✦</span><span data-i18n="reflection">تأمل في الآية</span></p>
+        <h2 id="dialog-title"></h2>
+      </div>
+      <button class="icon-button dialog-close" id="close-explanation" type="button" aria-label="إغلاق الشرح">×</button>
+    </div>
+    <p class="dialog-verse quran-text" id="dialog-verse" lang="ar" dir="rtl"></p>
+    <p class="dialog-text" id="dialog-text"></p>
+    <p class="dialog-source" id="dialog-source"></p>
+    <button class="button button-soft" id="speak-explanation" type="button" data-i18n="speakExplanation" disabled>استمع إلى الشرح</button>
+  </aside>
+  <div class="ayah-actions" id="ayah-actions" role="toolbar" aria-label="خيارات الآية" hidden>
+    <button class="ayah-action" id="action-listen" type="button" aria-label="استمع إلى الآية" title="استمع إلى الآية">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="M17 9a5 5 0 0 1 0 6m2.5-9a9 9 0 0 1 0 12"/></svg>
+      <span data-i18n="listenAyah">استماع</span>
+    </button>
+    <button class="ayah-action" id="action-tafsir" type="button" aria-label="تفسير الآية" title="تفسير الآية">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a4 4 0 0 0-7.5 2A4 4 0 0 0 4 13a4 4 0 0 0 4 6h4V4Z"/><path d="M12 4a4 4 0 0 1 7.5 2A4 4 0 0 1 20 13a4 4 0 0 1-4 6h-4M8 9h.01M7 14h.01m9-5h.01m1 5h.01M12 8v.01m0 7v.01"/></svg>
+      <span data-i18n="explanation">تفسير</span>
+    </button>
+    <button class="ayah-action" id="action-share" type="button" aria-label="مشاركة الآية" title="مشاركة الآية">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13"/></svg>
+      <span data-i18n="share">مشاركة</span>
+    </button>
+    <button class="ayah-action" id="action-bookmark" type="button" aria-label="إضافة للمفضلة" title="إضافة للمفضلة">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.75h12v17l-6-4-6 4v-17Z"/></svg>
+      <span data-i18n="bookmark">حفظ</span>
+    </button>
+    <button class="ayah-action" id="action-copy" type="button" aria-label="نسخ الآية" title="نسخ الآية">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h2"/></svg>
+      <span data-i18n="copy">نسخ</span>
+    </button>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
