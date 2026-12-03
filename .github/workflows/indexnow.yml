@@ -1,0 +1,36 @@
+name: Notify IndexNow
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run IndexNow notification
+        env:
+          INDEXNOW_HOST: ${{ secrets.INDEXNOW_HOST }}
+          INDEXNOW_KEY: "9b33ca1dc8e14ef799cd5e330522d465"
+        run: |
+          HOST="${INDEXNOW_HOST#https://}"
+          HOST="${HOST#http://}"
+          HOST="${HOST%/}"
+          if [ -z "$HOST" ]; then
+            echo "Missing INDEXNOW_HOST secret."
+            exit 1
+          fi
+          BASE_URL="https://${HOST}"
+          KEY_LOCATION="${BASE_URL}/${INDEXNOW_KEY}.txt"
+          curl -sS -X POST "https://api.indexnow.org/IndexNow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            -d "{\"host\":\"${HOST}\",\"key\":\"${INDEXNOW_KEY}\",\"keyLocation\":\"${KEY_LOCATION}\",\"urlList\":[\"${BASE_URL}/\"]}"
